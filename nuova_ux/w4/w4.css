@@ -1,2 +1,17 @@
 .w4-tease { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.85rem; }
 .w4-hold { margin: 0.6rem 0 0; color: var(--muted); }
+[data-slot="w4"] .nuova-ux-slot__name {
+  font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+}
+[data-slot="w4"][data-w4-ready="1"] .w4-tease {
+  margin-top: 0.15rem;
+  color: var(--ink);
+  font-size: clamp(1.65rem, 1.35rem + 1vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+[data-slot="w4"][data-w4-class="side-on"] .w4-tease { color: var(--ok); }
+[data-slot="w4"][data-w4-class="onshore"] .w4-tease,
+[data-slot="w4"][data-w4-class="offshore"] .w4-tease,
+[data-slot="w4"][data-w4-class="side-off"] .w4-tease { color: var(--danger); }
