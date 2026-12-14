@@ -605,6 +605,7 @@
       if (msg) msg.textContent = "";
       waitingWind = true;
       setStage(root, "wait");
+      publishKiteAware(null);
       if (memory && typeof memory.rememberSpot === "function") {
         memory.rememberSpot(candidate);
       }
