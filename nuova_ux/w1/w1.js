@@ -552,6 +552,17 @@
       );
     }
 
+    function publishKiteAware(display) {
+      if (typeof global.CustomEvent !== "function") return;
+      const field = display && display.kite_aware;
+      const text = field && field.text != null ? String(field.text) : "";
+      document.dispatchEvent(
+        new global.CustomEvent("nuova-ux-kite-aware", {
+          detail: { text: text }
+        })
+      );
+    }
+
     async function loadWind(spotText, candidate, seq) {
       const result = await fromA.fetchWindLatest(spotText, candidate);
       if (seq != null && seq !== windSeq) return;
@@ -564,6 +575,7 @@
         setStage(root, "fail");
         paintExpose(root, null, tt("nuova_ux_wind_unavailable"));
         publishSpot(spotText, true);
+        publishKiteAware(null);
         return;
       }
       lastFailed = false;
@@ -574,6 +586,7 @@
       setStage(root, "wind");
       paintExpose(root, exposed, "", lastDisplay);
       publishSpot((exposed && exposed.spot) || spotText, true);
+      publishKiteAware(lastDisplay);
       refreshConsults();
     }
 

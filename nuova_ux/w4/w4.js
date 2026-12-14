@@ -1,9 +1,18 @@
 /**
- * NUOVA_UX W4 — finestra KiteAware. Posto riservato, non operativo.
- * Non calcola vento. Non è W1.KA (chip da display.kite_decision). Non è un tubo.
+ * NUOVA_UX W4 — mostra la classe che Vent ha già messo in display.kite_aware.
+ * Non calcola il lato. Non è W1.KA (chip da display.kite_decision). Non è un tubo.
  */
 (function initNuovaUxW4(global) {
   "use strict";
+
+  var CLASS_KEYS = {
+    ONSHORE: "nuova_ux_w4_onshore",
+    SIDE_ON: "nuova_ux_w4_side_on",
+    SIDESHORE: "nuova_ux_w4_sideshore",
+    SIDE_OFF: "nuova_ux_w4_side_off",
+    OFFSHORE: "nuova_ux_w4_offshore"
+  };
+  var lastToken = "";
 
   function tt(key) {
     const apply = global.NuovaUxI18nApplyV1;
@@ -14,13 +23,28 @@
   function paint(root) {
     if (!root) return;
     const el = root.querySelector("[data-w4-hold]");
-    if (el) el.textContent = tt("nuova_ux_w4_hold");
+    if (!el) return;
+    const key = CLASS_KEYS[lastToken];
+    if (key) {
+      el.removeAttribute("data-i18n");
+      el.textContent = tt(key);
+      root.setAttribute("data-w4-ready", "1");
+      return;
+    }
+    el.setAttribute("data-i18n", "nuova_ux_w4_hold");
+    el.textContent = tt("nuova_ux_w4_hold");
+    root.setAttribute("data-w4-ready", "0");
   }
 
   function boot(root) {
     if (!root) return;
     root.setAttribute("data-w4-ready", "0");
     paint(root);
+    document.addEventListener("nuova-ux-kite-aware", function (ev) {
+      const detail = ev && ev.detail;
+      lastToken = String((detail && detail.text) || "").trim().toUpperCase();
+      paint(root);
+    });
     document.addEventListener("nuova-ux-lang", function () {
       paint(root);
     });
