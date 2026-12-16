@@ -10,14 +10,16 @@
     SIDE_ON: "nuova_ux_w4_side_on",
     SIDESHORE: "nuova_ux_w4_sideshore",
     SIDE_OFF: "nuova_ux_w4_side_off",
-    OFFSHORE: "nuova_ux_w4_offshore"
+    OFFSHORE: "nuova_ux_w4_offshore",
+    NOT_COAST: "nuova_ux_w4_not_coast"
   };
   var CLASS_FACE = {
     ONSHORE: "onshore",
     SIDE_ON: "side-on",
     SIDESHORE: "sideshore",
     SIDE_OFF: "side-off",
-    OFFSHORE: "offshore"
+    OFFSHORE: "offshore",
+    NOT_COAST: "not-coast"
   };
   var lastToken = "";
 
@@ -39,8 +41,8 @@
       root.setAttribute("data-w4-class", CLASS_FACE[lastToken] || "");
       return;
     }
-    el.setAttribute("data-i18n", "nuova_ux_w4_hold");
-    el.textContent = tt("nuova_ux_w4_hold");
+    el.removeAttribute("data-i18n");
+    el.textContent = "";
     root.setAttribute("data-w4-ready", "0");
     root.removeAttribute("data-w4-class");
   }
